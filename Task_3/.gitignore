@@ -1,0 +1,38 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# IDE, temporary, crash files
+.vscode/
+.idea/
+*.swp
+*~
+*.bak
+*.bak_*
+core
+core.*
+MUJOCO_LOG.TXT
+*.log
+.DS_Store
+Thumbs.db
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Generated experiment images, raw depth arrays and videos
+# Numerical experiment JSON/CSV summaries and layouts are versioned.
+results/**/*.png
+results/**/*.jpg
+results/**/*.jpeg
+results/**/*.webp
+results/**/*.npy
+results/**/*.mp4
+results/**/*.avi
+results/logs/

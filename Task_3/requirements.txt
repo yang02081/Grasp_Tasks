@@ -1,0 +1,6 @@
+# Prefer the original fruit_sorting Conda environment to reproduce the experiment.
+# Exact versions were not recorded in the original ZIP.
+mujoco>=3.3
+numpy
+scipy
+opencv-python
