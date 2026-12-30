@@ -1,0 +1,7 @@
+# Use the original fruit_sorting environment for exact reproducibility.
+# Versions were not recorded in the supplied archive.
+mujoco>=3.3
+numpy
+scipy
+opencv-python
+matplotlib
