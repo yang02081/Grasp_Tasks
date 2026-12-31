@@ -43,18 +43,35 @@ def build_robot(scene_builder=None):
     # 添加主灯光
     arm.worldbody.add_light(
         name="main_light",
-        pos=[0, 0, 3],
-        dir=[0, 0, -1],
-        diffuse=[0.9, 0.9, 0.9]
+        pos=[-0.5, -1.0, 2.0],
+        dir=[0.5, 1.0, -2.0],
+        ambient=[0.35, 0.35, 0.35],
+        diffuse=[0.55, 0.55, 0.55],
+        specular=[0.0, 0.0, 0.0]
     )
 
     # 添加辅助灯光
     arm.worldbody.add_light(
         name="side_light",
-        pos=[1, -1, 2],
-        dir=[-1, 1, -2],
-        diffuse=[0.5, 0.5, 0.5]
+        pos=[1.0, 1.0, 1.5],
+        dir=[-1.0, -1.0, -1.5],
+        ambient=[0.20, 0.20, 0.20],
+        diffuse=[0.30, 0.30, 0.30],
+        specular=[0.0, 0.0, 0.0],
+        castshadow=0
     )  
+
+    # 柜体正面辅助光源
+    arm.worldbody.add_light(
+        name="cabinet_light",
+        pos=[0.55, -0.02, 0.35],
+        dir=[0.0, -1.0, -0.15],
+        ambient=[0.10, 0.10, 0.10],
+        diffuse=[0.40, 0.40, 0.40],
+        specular=[0.0, 0.0, 0.0],
+        cutoff=35.0,
+        castshadow=0
+    )
 
     # 2. 找到UR5末端工具坐标系
     tool = arm.body("tool0")
@@ -88,6 +105,19 @@ def build_robot(scene_builder=None):
 
     # 6. 编译集成后的模型
     model = arm.compile()
+
+    # Disable camera headlight
+    model.vis.headlight.active = 0
+
+    # ======================================
+    # 调整 MuJoCo 内置相机灯光
+    # ======================================
+
+    model.vis.headlight.ambient[:] = [0.15, 0.15, 0.15]
+
+    model.vis.headlight.diffuse[:] = [0.15, 0.15, 0.15]
+
+    model.vis.headlight.specular[:] = [0.0, 0.0, 0.0]
 
     # 7. 创建仿真数据
     data = mujoco.MjData(model)
