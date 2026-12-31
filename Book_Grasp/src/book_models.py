@@ -182,6 +182,8 @@ def add_book(
 
     cover_thickness = 0.001
 
+    visual_offset = 0.0002
+
     body.add_geom(
 
         name=f"{name}_top_cover",
@@ -189,21 +191,16 @@ def add_book(
         type=mujoco.mjtGeom.mjGEOM_BOX,
 
         pos=[
-
             0.0,
-
             0.0,
-
             half_thickness
             - cover_thickness / 2.0
+            + visual_offset
         ],
 
         size=[
-
             half_length,
-
             half_width,
-
             cover_thickness / 2.0
         ],
 
